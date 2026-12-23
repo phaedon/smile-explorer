@@ -69,11 +69,6 @@ jobs:
   build_windows:
     runs-on: windows-latest
 
-    env:
-      # The runner image has LLVM installed here; Bazel's auto-configured
-      # clang-cl toolchain (see .bazelrc) finds it through this variable.
-      BAZEL_LLVM: C:\Program Files\LLVM
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -87,6 +82,18 @@ jobs:
           disk-cache: ${{ github.workflow }}
           # Share repository cache between workflows.
           repository-cache: true
+
+      # Bazel's auto-configured clang-cl toolchain (see .bazelrc) finds LLVM
+      # through BAZEL_LLVM. Use Visual Studio's own copy: its version suits the
+      # MSVC standard library, unlike the runner image's standalone LLVM.
+      - name: Locate Visual Studio's LLVM
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products * -property installationPath
+          $llvm = "$vs\VC\Tools\Llvm\x64"
+          if (-not (Test-Path "$llvm\bin\clang-cl.exe")) { throw "No clang-cl in $llvm" }
+          "BAZEL_LLVM=$llvm" >> $env:GITHUB_ENV
 
       # A short output root keeps Bazel's paths under Windows' length limit.
       - name: Build with Bazel
