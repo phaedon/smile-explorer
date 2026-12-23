@@ -1,6 +1,10 @@
-# Example for referencing a custom BCR branch:
-#query --registry=https://raw.githubusercontent.com/phaedon/bazel-central-registry/implot3d
-#build --registry=https://raw.githubusercontent.com/phaedon/bazel-central-registry/implot3d
+# implot3d 0.5 isn't on the BCR yet, so fall back to the fork behind its PR:
+# https://github.com/bazelbuild/bazel-central-registry/pull/12581
+# Bazel tries registries in order, so the fork only serves what the BCR lacks.
+# Remove both lines once the PR is merged.
+common --registry=https://bcr.bazel.build
+common --registry=https://raw.githubusercontent.com/phaedon/bazel-central-registry/0261e5f6dc597923c84840dee368eb63ae41a1d5
+
 # Flags per host OS: build:linux, build:macos and build:windows below.
 common --enable_platform_specific_config
 
@@ -32,11 +36,6 @@ build:windows --enable_runfiles
 # without an explicit minimum OS target. macOS 26 is the actual host OS.
 build --macos_minimum_os=14.0
 test --test_output=errors
-
-# Bazel 9 removed the native C++ rules. csv-parser's BCR BUILD file (2.3.0,
-# the latest release) still uses cc_library without a load(), so autoload it
-# from rules_cc. Remove once csv-parser publishes a fixed BCR version.
-common --incompatible_autoload_externally=+cc_library
 
 # AddressSanitizer (Linux and macOS): bazel test --config=asan ...
 build:asan --copt=-fsanitize=address --copt=-fno-omit-frame-pointer --linkopt=-fsanitize=address
