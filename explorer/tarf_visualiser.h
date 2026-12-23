@@ -120,12 +120,15 @@ inline void plotTarfVisualiser(ExplorerParams& params) {
       ImPlot::SetupAxisLimits(
           ImAxis_X1, min_val - padding, max_val + padding, ImPlotCond_Always);
     }
-    ImPlot::PushStyleColor(ImPlotCol_Line, ImVec4(0, 0, 0, 1));
+    ImPlotSpec spec;
+    spec.LineColor = ImVec4(0, 0, 0, 1);
     ImPlot::PlotHistogram("NPV",
                           pricing_result.path_npvs.data(),
                           pricing_result.path_npvs.size(),
-                          50);
-    ImPlot::PopStyleColor();
+                          50,
+                          /*bar_scale=*/1.0,
+                          ImPlotRange(),
+                          spec);
     ImPlot::EndPlot();
   }
 

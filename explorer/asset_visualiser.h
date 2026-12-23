@@ -21,8 +21,6 @@ namespace smileexplorer {
 inline void plotBinomialTree(const char* label, const BinomialTree& tree) {
   if (ImPlot::BeginPlot(label, ImVec2(-1, 0))) {
     const auto r = getTreeRenderData(tree);
-    ImPlotStyle& style = ImPlot::GetStyle();
-    style.MarkerSize = 1;
 
     if (!r.x_coords.empty()) {
       ImPlot::SetupAxisLimits(ImAxis_X1,
@@ -41,9 +39,12 @@ inline void plotBinomialTree(const char* label, const BinomialTree& tree) {
                      r.edge_x_coords.data(),
                      r.edge_y_coords.data(),
                      r.edge_x_coords.size(),
-                     ImPlotLineFlags_Segments);
-    ImPlot::PlotScatter(
-        "Nodes", r.x_coords.data(), r.y_coords.data(), r.x_coords.size());
+                     {ImPlotProp_Flags, ImPlotLineFlags_Segments});
+    ImPlot::PlotScatter("Nodes",
+                        r.x_coords.data(),
+                        r.y_coords.data(),
+                        r.x_coords.size(),
+                        {ImPlotProp_MarkerSize, 1});
     ImPlot::EndPlot();
   }
 }

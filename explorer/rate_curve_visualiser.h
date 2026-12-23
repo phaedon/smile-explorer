@@ -26,8 +26,6 @@ inline void plotTrinomialTree(const char* label,
                               TrinomialValueExtractionType extraction) {
   if (ImPlot::BeginPlot(label, ImVec2(-1, 0))) {
     const auto r = getTreeRenderData(tree, extraction);
-    ImPlotStyle& style = ImPlot::GetStyle();
-    style.MarkerSize = 1;
 
     if (!r.x_coords.empty()) {
       auto [min_it, max_it] =
@@ -48,9 +46,12 @@ inline void plotTrinomialTree(const char* label,
                      r.edge_x_coords.data(),
                      r.edge_y_coords.data(),
                      r.edge_x_coords.size(),
-                     ImPlotLineFlags_Segments);
-    ImPlot::PlotScatter(
-        "Nodes", r.x_coords.data(), r.y_coords.data(), r.x_coords.size());
+                     {ImPlotProp_Flags, ImPlotLineFlags_Segments});
+    ImPlot::PlotScatter("Nodes",
+                        r.x_coords.data(),
+                        r.y_coords.data(),
+                        r.x_coords.size(),
+                        {ImPlotProp_MarkerSize, 1});
     ImPlot::EndPlot();
   }
 }
