@@ -8,7 +8,7 @@
 #include "absl/log/log.h"
 #include "explorer_params.h"
 #include "gui_widgets.h"
-#include "imgui/imgui.h"
+#include "imgui.h"
 #include "implot.h"
 #include "rates/short_rate_tree_curve.h"
 #include "tree_render.h"

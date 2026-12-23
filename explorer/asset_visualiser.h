@@ -8,7 +8,7 @@
 #include "derivatives/derivative.h"
 #include "explorer_params.h"
 #include "gui_widgets.h"
-#include "imgui/imgui.h"
+#include "imgui.h"
 #include "implot.h"
 #include "propagator_factories.h"
 #include "tree_render.h"

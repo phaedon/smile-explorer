@@ -3,7 +3,7 @@
 #include "asset_visualiser.h"
 #include "explorer_params.h"
 #include "global_rates.h"
-#include "imgui/imgui.h"
+#include "imgui.h"
 #include "imgui/imgui_impl_glfw.h"
 #include "imgui/imgui_impl_opengl3.h"
 #include "implot.h"
