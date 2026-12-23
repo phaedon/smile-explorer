@@ -5,7 +5,7 @@
 
 #include "explorer_params.h"
 #include "global_rates.h"
-#include "imgui/imgui.h"
+#include "imgui.h"
 
 namespace smileexplorer {
 
