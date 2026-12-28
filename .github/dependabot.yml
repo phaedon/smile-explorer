@@ -1,0 +1,19 @@
+# Opens pull requests to bump the bazel_deps in MODULE.bazel to the latest
+# versions on the Bazel Central Registry. Presubmit then tests each one.
+version: 2
+updates:
+  - package-ecosystem: "bazel"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      # The plotting libraries build against imgui, so upgrade them together.
+      imgui:
+        patterns:
+          - "imgui"
+          - "implot*"
+    ignore:
+      # See the comment on eigen in MODULE.bazel. Remove this once glfw
+      # 3.5.1.bcr.2 is out.
+      - dependency-name: "eigen"
+        versions: ["5.0.1.bcr.6"]
