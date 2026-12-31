@@ -1,10 +1,3 @@
-# implot3d 0.5 isn't on the BCR yet, so fall back to the fork behind its PR:
-# https://github.com/bazelbuild/bazel-central-registry/pull/12581
-# Bazel tries registries in order, so the fork only serves what the BCR lacks.
-# Remove both lines once the PR is merged.
-common --registry=https://bcr.bazel.build
-common --registry=https://raw.githubusercontent.com/phaedon/bazel-central-registry/0261e5f6dc597923c84840dee368eb63ae41a1d5
-
 # Flags per host OS: build:linux, build:macos and build:windows below.
 common --enable_platform_specific_config
 

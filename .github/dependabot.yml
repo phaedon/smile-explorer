@@ -12,8 +12,3 @@ updates:
         patterns:
           - "imgui"
           - "implot*"
-    ignore:
-      # See the comment on eigen in MODULE.bazel. Remove this once glfw
-      # 3.5.1.bcr.2 is out.
-      - dependency-name: "eigen"
-        versions: ["5.0.1.bcr.6"]
